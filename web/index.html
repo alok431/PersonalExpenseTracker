@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Expense &amp; Budget Tracker</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Authentication Screen -->
+  <main id="authView" class="auth-wrapper">
+    <section class="auth-card">
+      <div class="brand-badge">Java + JDBC + MySQL</div>
+      <h1>Expense &amp; Budget Tracker</h1>
+      <p class="subtitle">Track monthly income, expenses, and category budget limits.</p>
+
+      <div class="tabs">
+        <button id="tabLogin" class="tab-btn active" type="button">Sign In</button>
+        <button id="tabRegister" class="tab-btn" type="button">Create Account</button>
+      </div>
+
+      <div id="authError" class="alert alert-error hidden"></div>
+
+      <form id="loginForm" class="stack">
+        <label>
+          <span>Email</span>
+          <input id="loginEmail" type="email" required placeholder="alok@example.com" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="loginPassword" type="password" required placeholder="••••••••" />
+        </label>
+        <button class="btn btn-primary" type="submit">Sign In</button>
+        <button id="demoFillBtn" class="btn btn-secondary" type="button">Use Demo Account (alok@example.com)</button>
+      </form>
+
+      <form id="registerForm" class="stack hidden">
+        <label>
+          <span>Full Name</span>
+          <input id="regName" type="text" required minlength="2" placeholder="Alok Kumar Saw" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input id="regEmail" type="email" required placeholder="you@example.com" />
+        </label>
+        <label>
+          <span>Password (min 6 chars)</span>
+          <input id="regPassword" type="password" required minlength="6" placeholder="Create password" />
+        </label>
+        <button class="btn btn-primary" type="submit">Create Account</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Main Dashboard -->
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div>
+          <h2>Expense &amp; Budget Tracker</h2>
+          <p id="welcomeText" class="muted">Welcome back</p>
+        </div>
+        <div class="topbar-actions">
+          <label class="month-picker">
+            <span>Month</span>
+            <input id="monthFilter" type="month" />
+          </label>
+          <button id="exportCsvBtn" class="btn btn-secondary" type="button">Export CSV</button>
+          <button id="logoutBtn" class="btn btn-outline" type="button">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="budgetAlertBanner" class="alert alert-warning hidden"></div>
+      <div id="appToast" class="alert alert-info hidden"></div>
+
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid">
+        <article class="kpi-card">
+          <span class="kpi-label">Total Income</span>
+          <strong id="kpiIncome" class="kpi-value text-green">₹0.00</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Total Expenses</span>
+          <strong id="kpiExpense" class="kpi-value text-red">₹0.00</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Net Balance</span>
+          <strong id="kpiBalance" class="kpi-value">₹0.00</strong>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Monthly Budget Used</span>
+          <strong id="kpiBudgetUsed" class="kpi-value">0%</strong>
+        </article>
+      </section>
+
+      <!-- Main 2-Column Section -->
+      <section class="main-grid">
+        <div class="stack">
+          <!-- Add / Edit Transaction -->
+          <div class="card">
+            <div class="card-header">
+              <h3 id="txnFormTitle">Add Transaction</h3>
+              <button id="cancelEditBtn" class="btn btn-link hidden" type="button">Cancel Edit</button>
+            </div>
+            <form id="txnForm" class="stack">
+              <input id="txnId" type="hidden" />
+              <div class="row-2">
+                <label>
+                  <span>Type</span>
+                  <select id="txnType">
+                    <option value="EXPENSE">Expense</option>
+                    <option value="INCOME">Income</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Category</span>
+                  <select id="txnCategory" required></select>
+                </label>
+              </div>
+              <div class="row-2">
+                <label>
+                  <span>Amount (₹)</span>
+                  <input id="txnAmount" type="number" step="0.01" min="1" required placeholder="250.00" />
+                </label>
+                <label>
+                  <span>Date</span>
+                  <input id="txnDate" type="date" required />
+                </label>
+              </div>
+              <label>
+                <span>Description</span>
+                <input id="txnDesc" type="text" maxlength="200" required placeholder="e.g., Lunch, Metro ticket, Stipend" />
+              </label>
+              <button id="txnSubmitBtn" class="btn btn-primary" type="submit">Save Transaction</button>
+            </form>
+          </div>
+
+          <!-- Create Custom Category -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Add Category</h3>
+            </div>
+            <form id="categoryForm" class="stack">
+              <div class="row-2">
+                <label>
+                  <span>Name</span>
+                  <input id="catName" type="text" maxlength="50" required placeholder="e.g., Gym" />
+                </label>
+                <label>
+                  <span>Type</span>
+                  <select id="catType">
+                    <option value="EXPENSE">Expense</option>
+                    <option value="INCOME">Income</option>
+                  </select>
+                </label>
+              </div>
+              <label id="catBudgetWrap">
+                <span>Monthly Budget (₹)</span>
+                <input id="catBudget" type="number" step="10" min="0" value="1000" />
+              </label>
+              <button class="btn btn-secondary" type="submit">Add Category</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Monthly Budgets Breakdown -->
+        <div class="card">
+          <div class="card-header">
+            <h3>Category Budgets &amp; Spending</h3>
+            <span class="muted small">Click "Edit Limit" to adjust budget</span>
+          </div>
+          <div id="budgetList" class="budget-list"></div>
+        </div>
+      </section>
+
+      <!-- Transactions Table -->
+      <section class="card">
+        <div class="card-header wrap">
+          <h3>Transactions</h3>
+          <div class="filters">
+            <select id="filterCategory">
+              <option value="">All Categories</option>
+            </select>
+            <input id="filterSearch" type="search" placeholder="Search description..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th class="right">Amount</th>
+                <th class="right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="txnTableBody"></tbody>
+          </table>
+          <p id="emptyTxnMsg" class="empty-state hidden">No transactions recorded for this month/filter yet.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
