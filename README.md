@@ -40,9 +40,22 @@ PersonalExpenseTracker/
    ```powershell
    mysql -u root -proot123 < database\schema.sql
    ```
-3. Run the application:
+4. Run the application:
    ```powershell
    .\run.bat
    ```
-4. Open **http://localhost:8080** in your browser.
-   - **Demo Login:** `alok@example.com` / `demo1234`
+5. Open **http://localhost:8080** in your browser.
+## Demo Login
+- **Email:** `alok@example.com`
+- **Password:** `demo1234`
+
+## Screenshots
+
+### Sign In & Registration
+![Sign In Page](docs/screenshots/login.png)
+
+### Dashboard, Monthly KPIs & Budget Progress Bars
+![Dashboard Overview](docs/screenshots/dashboard-overview.png)
+
+### Category Setup & Transactions Table
+![Transactions and Filters](docs/screenshots/dashboard-transactions.png)
